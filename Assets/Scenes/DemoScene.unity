@@ -4178,7 +4178,7 @@ MonoBehaviour:
   visionObstructionMask:
     serializedVersion: 2
     m_Bits: 8
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 3582225061785425439, guid: ae67e74f418590d43a63466e01dd3edb, type: 3}
 --- !u!114 &832950925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4545,7 +4545,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!136 &849254143
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5348,7 +5348,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 987333070}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8df7e3cff5310041a2bc75ecd418c9d, type: 3}
   m_Name: 
@@ -5420,6 +5420,7 @@ MonoBehaviour:
   CurrentPath: []
   CurrentPathIndex: 0
   PreviousGoalNode: {fileID: 0}
+  health: 40
 --- !u!1 &1013823535
 GameObject:
   m_ObjectHideFlags: 0
@@ -7707,7 +7708,7 @@ MonoBehaviour:
   visionObstructionMask:
     serializedVersion: 2
     m_Bits: 8
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 5377650156992045970, guid: 4f0697a9a95da7347aa27f6be64e3a11, type: 3}
 --- !u!114 &1416397052
 MonoBehaviour:
   m_ObjectHideFlags: 0

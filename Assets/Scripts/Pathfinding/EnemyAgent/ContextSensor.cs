@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(AgentContext))]
+[RequireComponent(typeof(EnemyAgentContext))]
 public class ContextSensor : MonoBehaviour
 {
     #region Inspector Variables
@@ -21,7 +21,7 @@ public class ContextSensor : MonoBehaviour
 
     #region Private Variables
 
-    private AgentContext context;
+    private EnemyAgentContext context;
 
     #endregion
 
@@ -32,7 +32,7 @@ public class ContextSensor : MonoBehaviour
     /// </summary>
     private void Awake()
     {
-        context = GetComponent<AgentContext>();
+        context = GetComponent<EnemyAgentContext>();
     }
 
     #endregion

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-[RequireComponent(typeof(AgentContext))]
+[RequireComponent(typeof(EnemyAgentContext))]
 [RequireComponent(typeof(ContextSensor))]
 public class PathfindingAgent : MonoBehaviour
 {
@@ -24,7 +24,7 @@ public class PathfindingAgent : MonoBehaviour
 
     #region Private Variables
 
-    private AgentContext context;
+    private EnemyAgentContext context;
     private ContextSensor contextSensor;
     private Rigidbody rigidBody;
 
@@ -37,7 +37,7 @@ public class PathfindingAgent : MonoBehaviour
     /// </summary>
     private void Awake()
     {
-        context = GetComponent<AgentContext>();
+        context = GetComponent<EnemyAgentContext>();
         contextSensor = GetComponent<ContextSensor>();
         rigidBody = GetComponent<Rigidbody>();
         rigidBody.useGravity = false;
