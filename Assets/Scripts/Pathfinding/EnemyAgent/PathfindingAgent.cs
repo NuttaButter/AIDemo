@@ -6,7 +6,7 @@ using UnityEngine;
 [RequireComponent(typeof(ContextSensor))]
 public class PathfindingAgent : MonoBehaviour
 {
-    [SerializeField] private PathGrid pathGrid;
+    [SerializeField] public PathGrid pathGrid;
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float turnSpeed = 8f;
     [SerializeField] public float nodeReachDistance = 0.2f;

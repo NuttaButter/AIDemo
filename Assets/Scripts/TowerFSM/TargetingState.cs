@@ -71,18 +71,19 @@ public class TargetingState : TowerBaseState
         } else if(agent.towerType == TowerStateController.AgentType.Guard)
         {
             Transform bestTarget = null;
-            int furthestOnPath = 0;
+            int furthestOnPath = 1000;
             
             foreach(Transform candidateEnemy in agent.Context.VisibleEnemies)
             {
                 // get the pathfinding context from the enemies it is targeting
                 EnemyAgentContext candidateEnemyContext = candidateEnemy.gameObject.GetComponent<EnemyAgentContext>();
                 
-                if(candidateEnemyContext.CurrentPath.Count - candidateEnemyContext.CurrentPathIndex > furthestOnPath)
+                if(candidateEnemyContext.CurrentPath.Count - candidateEnemyContext.CurrentPathIndex < furthestOnPath)
                 {
-                    furthestOnPath = candidateEnemyContext.CurrentPathIndex;
+                    furthestOnPath = candidateEnemyContext.CurrentPath.Count - candidateEnemyContext.CurrentPathIndex;
                     bestTarget = candidateEnemy;
                 }
+                // Debug.Log(candidateEnemyContext.CurrentPath.Count + " " + candidateEnemyContext.CurrentPathIndex);
             }
             agent.Context.TargetEnemy = bestTarget;
             agent.TransitionTo(agent.AttackingState, "Found best target (" + bestTarget.gameObject.name + ")");
