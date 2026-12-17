@@ -1,17 +1,18 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyAgentContext : MonoBehaviour
+public sealed class EnemyAgentContext : MonoBehaviour
 {
-    public bool HasCommittedDirection;
-    public Vector3 CurrentDirection;
-    public List<Vector3> AvailableDirections = new List<Vector3>();
-    public List<GridNode> CurrentPath = new List<GridNode>();
-    public int CurrentPathIndex;
-    public GridNode PreviousGoalNode;
+    public bool HasCommittedDirection { get; set; }
+    public Vector3 CurrentDirection { get; set; }
+    public List<Vector3> AvailableDirections { get; set; } = new List<Vector3>();
+    public List<GridNode> CurrentPath { get; set; } = new List<GridNode>();
+    public int CurrentPathIndex { get; set; }
+    public GridNode PreviousGoalNode { get; set; }
 
 
     [SerializeField] public int health = 40;
+    public float statusAffectTimer { get; set; }
     /// <summary>
     /// Removes local movement directions from the previous sensor update.
     /// </summary>

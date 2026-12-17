@@ -3,29 +3,15 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyAgentContext))]
 public class ContextSensor : MonoBehaviour
 {
-    #region Inspector Variables
+    [SerializeField] private float detectionDistance = 0.4f;
 
-    [SerializeField]
-    private float detectionDistance = 0.4f;
+    [SerializeField] private float sensorRadius = 0.2f;
 
-    [SerializeField]
-    private float sensorRadius = 0.2f;
+    [SerializeField] private float sensorHeight = 0.5f;
 
-    [SerializeField]
-    private float sensorHeight = 0.5f;
-
-    [SerializeField]
-    private LayerMask blockingMask;
-
-    #endregion
-
-    #region Private Variables
+    [SerializeField] private LayerMask blockingMask;
 
     private EnemyAgentContext context;
-
-    #endregion
-
-    #region Unity Methods
 
     /// <summary>
     /// Gets the shared Day 22 agent context.
@@ -34,10 +20,6 @@ public class ContextSensor : MonoBehaviour
     {
         context = GetComponent<EnemyAgentContext>();
     }
-
-    #endregion
-
-    #region Public Methods
 
     /// <summary>
     /// Refreshes locally available directions before the agent makes a movement decision.
@@ -51,9 +33,6 @@ public class ContextSensor : MonoBehaviour
         AddDirectionIfAvailable(-transform.right);
     }
 
-    #endregion
-
-    #region Private Methods
 
     /// <summary>
     /// Adds a local direction when the SphereCast reports it as clear.
@@ -77,5 +56,4 @@ public class ContextSensor : MonoBehaviour
         return !Physics.SphereCast(origin, sensorRadius, direction.normalized, out RaycastHit hit, detectionDistance, blockingMask, QueryTriggerInteraction.Collide);
     }
 
-    #endregion
 }

@@ -30,7 +30,13 @@ public class Projectile : MonoBehaviour
 
     private void OnHitTarget()
     {
-        // do damage
+        EnemyAgentContext enemyContext = target.gameObject.GetComponent<EnemyAgentContext>();
+        // checking for sniper projectiles which have high damage
+        if(damage >= 20)
+        {
+            enemyContext.statusAffectTimer = 1.5f;
+        }
+        enemyContext.health -= damage;
         Destroy(gameObject);
     }
 }

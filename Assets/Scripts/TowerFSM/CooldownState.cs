@@ -22,5 +22,7 @@ public class CooldownState : TowerBaseState
     protected override void OnExit()
     {
         agent.Context.ClearPerception();
+        // refresh for when leaving Cooldown
+        agent.PerceptionSensor.DetectVisibleObjects();
     }
 }

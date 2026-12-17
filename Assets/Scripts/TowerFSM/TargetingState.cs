@@ -6,8 +6,7 @@ public class TargetingState : TowerBaseState
 
     protected override void OnEnter()
     {
-        // refresh for when leaving Cooldown
-        agent.PerceptionSensor.DetectVisibleObjects();
+        return;
     }
     protected override void OnUpdate()
     {
@@ -79,7 +78,7 @@ public class TargetingState : TowerBaseState
                 // get the pathfinding context from the enemies it is targeting
                 EnemyAgentContext candidateEnemyContext = candidateEnemy.gameObject.GetComponent<EnemyAgentContext>();
                 
-                if(candidateEnemyContext.CurrentPathIndex > furthestOnPath)
+                if(candidateEnemyContext.CurrentPath.Count - candidateEnemyContext.CurrentPathIndex > furthestOnPath)
                 {
                     furthestOnPath = candidateEnemyContext.CurrentPathIndex;
                     bestTarget = candidateEnemy;

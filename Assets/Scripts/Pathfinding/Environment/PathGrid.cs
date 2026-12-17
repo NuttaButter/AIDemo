@@ -21,9 +21,6 @@ public class PathGrid : MonoBehaviour
     private Transform gridOrigin;
 
     [SerializeField]
-    private Transform enemyTransform;
-
-    [SerializeField]
     private Transform goalTransform;
 
     [SerializeField]
@@ -37,35 +34,13 @@ public class PathGrid : MonoBehaviour
 
     #endregion
 
-    #region Private Variables
-
-    private List<GridNode> currentPath = new List<GridNode>();
-
-    #endregion
-
     #region Public Properties
-
-    public GridNode StartNode
-    {
-        get
-        {
-            return enemyTransform == null ? null : WorldToNode(enemyTransform.position);
-        }
-    }
 
     public GridNode GoalNode
     {
         get
         {
             return goalTransform == null ? null : WorldToNode(goalTransform.position);
-        }
-    }
-
-    public List<GridNode> CurrentPath
-    {
-        get
-        {
-            return currentPath;
         }
     }
 
@@ -152,27 +127,28 @@ public class PathGrid : MonoBehaviour
     {
         foreach (GridNode node in nodes)
         {
+            if (node == null) continue;
+
             node.ResetSearch();
         }
-
-        currentPath.Clear();
     }
 
     /// <summary>
     /// Runs A* from the Human to the Chest and returns the generated path.
     /// </summary>
-    public List<GridNode> RunSearch()
+    public List<GridNode> RunSearch(Vector3 startPosition)
     {
         if (pathfinder == null)
-        {
-            currentPath.Clear();
-            return currentPath;
-        }
+            return new List<GridNode>();
 
-        currentPath = pathfinder.FindPath(this, StartNode, GoalNode);
-        return currentPath;
+        GridNode startNode = WorldToNode(startPosition);
+        GridNode goalNode = GoalNode;
+
+        if (startNode == null || goalNode == null)
+            return new List<GridNode>();
+
+        return pathfinder.FindPath(this, startNode, goalNode);
     }
-
     #endregion
 
     #region Private Methods
@@ -232,18 +208,18 @@ public class PathGrid : MonoBehaviour
 
             Color nodeColor = node.IsWalkable ? new Color(1f, 1f, 1f, 0.12f) : new Color(0f, 0f, 0f, 0.45f);
 
-            if (node == StartNode)
-            {
-                nodeColor = new Color(0f, 1f, 0f, 0.55f);
-            }
-            else if (node == GoalNode)
+            // if (node == StartNode)
+            // {
+            //     nodeColor = new Color(0f, 1f, 0f, 0.55f);
+            // }
+            if (node == GoalNode)
             {
                 nodeColor = new Color(1f, 0f, 0f, 0.55f);
             }
-            else if (currentPath != null && currentPath.Contains(node))
-            {
-                nodeColor = new Color(0f, 1f, 1f, 0.45f);
-            }
+            // else if (currentPath != null && currentPath.Contains(node))
+            // {
+            //     nodeColor = new Color(0f, 1f, 1f, 0.45f);
+            // }
             else if (node.IsClosed)
             {
                 nodeColor = new Color(1f, 0.55f, 0f, 0.20f);
