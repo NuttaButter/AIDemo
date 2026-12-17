@@ -9,7 +9,8 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private GameObject AoETower;
     [SerializeField] private GameObject sniperTower;
     [SerializeField] private GameObject guardTower;
-    private InputAction spawnEnemyAction, toggleAoETower, toggleSniperTower, toggleGuardTower;
+    [SerializeField] private GameObject blockade;
+    private InputAction spawnEnemyAction, toggleAoETower, toggleSniperTower, toggleGuardTower, toggleBlockadeAction;
 
     void Awake()
     {
@@ -17,6 +18,7 @@ public class PlayerInteraction : MonoBehaviour
         toggleAoETower = InputSystem.actions.FindAction("Player/Crouch");
         toggleSniperTower = InputSystem.actions.FindAction("Player/Previous");
         toggleGuardTower = InputSystem.actions.FindAction("Player/Next");
+        toggleBlockadeAction = InputSystem.actions.FindAction("Player/Sprint");
     }
 
     void OnEnable()
@@ -45,6 +47,12 @@ public class PlayerInteraction : MonoBehaviour
             toggleGuardTower.performed += toggleGuardPressed;
             toggleGuardTower.canceled += toggleGuardReleased;
         }
+        if (toggleBlockadeAction != null)
+        {
+            toggleBlockadeAction.Enable();
+            toggleBlockadeAction.performed += toggleBlockadePressed;
+            toggleBlockadeAction.canceled += toggleBlockadeReleased;
+        }
     }
 
     void OnDisable()
@@ -57,6 +65,8 @@ public class PlayerInteraction : MonoBehaviour
         toggleSniperTower.performed -= toggleSniperPressed;
         toggleGuardTower?.Disable();
         toggleGuardTower.performed -= toggleGuardPressed;
+        toggleBlockadeAction?.Disable();
+        toggleBlockadeAction.performed -= toggleBlockadePressed;
     }
     private void SpawnEnemyPressed(InputAction.CallbackContext context)
     {
@@ -95,6 +105,31 @@ public class PlayerInteraction : MonoBehaviour
     }
 
     private void toggleGuardReleased(InputAction.CallbackContext context)
+    {
+        return;
+    }
+
+    private void toggleBlockadePressed(InputAction.CallbackContext context)
+    {
+        blockade.SetActive(!blockade.activeSelf);
+        globalPathGrid.RefreshWalkability();
+
+        // check if there are any active enemies
+        if (activeEnemyList.childCount > 0)
+        {
+            for (int i=0; i<activeEnemyList.childCount; i++)
+            {
+                Transform enemy = activeEnemyList.GetChild(i);
+                enemy.gameObject.GetComponent<PathfindingAgent>().RequestPath();
+            }
+        }
+        else
+        {
+            return;
+        }
+    }
+
+    private void toggleBlockadeReleased(InputAction.CallbackContext context)
     {
         return;
     }

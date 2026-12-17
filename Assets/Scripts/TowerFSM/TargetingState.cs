@@ -75,6 +75,7 @@ public class TargetingState : TowerBaseState
             
             foreach(Transform candidateEnemy in agent.Context.VisibleEnemies)
             {
+                if(candidateEnemy != null){
                 // get the pathfinding context from the enemies it is targeting
                 EnemyAgentContext candidateEnemyContext = candidateEnemy.gameObject.GetComponent<EnemyAgentContext>();
                 
@@ -84,6 +85,7 @@ public class TargetingState : TowerBaseState
                     bestTarget = candidateEnemy;
                 }
                 // Debug.Log(candidateEnemyContext.CurrentPath.Count + " " + candidateEnemyContext.CurrentPathIndex);
+                }
             }
             agent.Context.TargetEnemy = bestTarget;
             agent.TransitionTo(agent.AttackingState, "Found best target (" + bestTarget.gameObject.name + ")");

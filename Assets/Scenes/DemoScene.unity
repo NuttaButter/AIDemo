@@ -4577,7 +4577,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!136 &849254143
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -7525,7 +7525,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1416397051
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7986,6 +7986,7 @@ MonoBehaviour:
   AoETower: {fileID: 849254142}
   sniperTower: {fileID: 1416397050}
   guardTower: {fileID: 832950923}
+  blockade: {fileID: 716446731}
 --- !u!1 &1457981872
 GameObject:
   m_ObjectHideFlags: 0
